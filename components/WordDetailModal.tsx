@@ -91,14 +91,14 @@ const WordDetailModal: React.FC<WordDetailModalProps> = ({ wordData, onClose }) 
                   onClick={() => window.open(wordData.url, '_blank')}
                   variant="secondary"
                   fullWidth
-                  className="!py-2 text-xs"
+                  className="!py-2 !min-h-11 text-xs"
                 >
                   {ui("Apri su Wiktionary ↗")}
                 </Button>
                 <Button 
                   onClick={onClose}
                   fullWidth
-                  className="!py-2 text-xs"
+                  className="!py-2 !min-h-11 text-xs"
                 >
                   {ui("Chiudi")}
                 </Button>

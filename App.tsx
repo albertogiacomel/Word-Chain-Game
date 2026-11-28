@@ -270,7 +270,7 @@ const App: React.FC = () => {
                         <Button 
                             onClick={() => setMenuDifficulty(2)} 
                             variant={menuDifficulty === 2 ? 'primary' : 'secondary'}
-                            className="!py-2 !px-2 text-xs"
+                            className="!py-2 !px-2 !min-h-11 text-xs"
                             fullWidth
                         >
                             {ui("2 Lettere")}
@@ -278,7 +278,7 @@ const App: React.FC = () => {
                         <Button 
                             onClick={() => setMenuDifficulty(3)} 
                             variant={menuDifficulty === 3 ? 'primary' : 'secondary'}
-                            className="!py-2 !px-2 text-xs"
+                            className="!py-2 !px-2 !min-h-11 text-xs"
                             fullWidth
                         >
                             {ui("3 Lettere")}
@@ -384,7 +384,7 @@ const App: React.FC = () => {
               href="https://it.wiktionary.org" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-[10px] text-gray-400 dark:text-gray-500 hover:text-black dark:hover:text-white underline decoration-1 underline-offset-2 transition-colors uppercase tracking-widest"
+              className="inline-flex items-center justify-center min-h-11 px-2 text-[10px] text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white underline decoration-1 underline-offset-2 transition-colors uppercase tracking-widest"
             >
               {ui("Dati forniti da Wiktionary")}
             </a>

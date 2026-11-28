@@ -22,7 +22,7 @@ const Header: React.FC<HeaderProps> = ({ onRestart, status, score }) => {
               P
             </div>
             <h1 className="text-xl sm:text-2xl font-black tracking-tighter uppercase italic dark:text-white leading-none">
-              {ui("Parole a")} <br className="sm:hidden" /><span className="text-yellow-500">{ui("Catena")}</span>
+              {ui("Parole a")} <br className="sm:hidden" /><span className="text-amber-700 dark:text-amber-400">{ui("Catena")}</span>
             </h1>
           </div>
 
@@ -40,7 +40,7 @@ const Header: React.FC<HeaderProps> = ({ onRestart, status, score }) => {
         <div className="flex items-center gap-6">
             {/* Status Text (Hidden on mobile to save space) */}
             <div className="hidden md:flex flex-col items-end">
-                <span className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">{ui("Stato")}</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-300 uppercase tracking-widest font-bold">{ui("Stato")}</span>
                 <span className={`text-xs font-bold uppercase tracking-wider ${
                     status === 'playing' ? 'text-green-600 dark:text-green-400' :
                     status === 'gameover' ? 'text-red-600 dark:text-red-400' :
@@ -73,7 +73,7 @@ const Header: React.FC<HeaderProps> = ({ onRestart, status, score }) => {
         <div className="flex items-center gap-3 w-full md:w-auto justify-center md:justify-end">
             <GameKitControls gameId="word-chain" />
 
-            <Button variant="primary" onClick={onRestart} className="!py-2 !px-4 text-xs flex-1 md:flex-none">
+            <Button variant="primary" onClick={onRestart} className="!py-2 !px-4 !min-h-11 text-xs flex-1 md:flex-none">
                 {ui("Nuova Partita")}
             </Button>
         </div>
