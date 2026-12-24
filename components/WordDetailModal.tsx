@@ -1,5 +1,5 @@
 import {useWordUI} from '../shared/word-ui';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Button from './Button';
 import { WordData } from '../types';
 
@@ -10,14 +10,40 @@ interface WordDetailModalProps {
 
 const WordDetailModal: React.FC<WordDetailModalProps> = ({ wordData, onClose }) => {
   const ui=useWordUI();
-  
-  // Close on Escape key
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = 'word-detail-title';
+
+  // Escape closes, focus enters the dialog and returns to the opener on close.
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const controls = [...dialogRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+      if (controls.length === 0) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused?.isConnected) previouslyFocused.focus();
+    };
   }, [onClose]);
 
   return (
@@ -26,21 +52,31 @@ const WordDetailModal: React.FC<WordDetailModalProps> = ({ wordData, onClose }) 
       <div 
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-lg bg-white dark:bg-neutral-900 border-2 border-black dark:border-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] dark:shadow-[12px_12px_0px_0px_rgba(255,255,255,1)] flex flex-col max-h-[90vh] animate-in fade-in zoom-in duration-200">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="relative w-full max-w-lg bg-white dark:bg-neutral-900 border-2 border-black dark:border-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] dark:shadow-[12px_12px_0px_0px_rgba(255,255,255,1)] flex flex-col max-h-[90vh] animate-in fade-in zoom-in duration-200 focus:outline-none"
+      >
         
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-black dark:border-white p-4 bg-yellow-300 dark:bg-yellow-500">
-          <h2 className="text-2xl font-black uppercase tracking-tighter text-black">
+          <h2 id={titleId} className="text-2xl font-black uppercase tracking-tighter text-black">
             {wordData.text}
           </h2>
           <button 
+            type="button"
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center border-2 border-black dark:border-black bg-white hover:bg-red-500 hover:text-white transition-colors font-bold text-black"
+            aria-label={ui("Chiudi")}
+            className="w-11 h-11 flex items-center justify-center border-2 border-black dark:border-black bg-white hover:bg-red-500 hover:text-white transition-colors font-bold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 

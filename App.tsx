@@ -358,6 +358,7 @@ const App: React.FC = () => {
                   // Disable if: Game not playing OR (AI Mode AND it's AI turn)
                   disabled={gameState.status !== 'playing' || (gameState.mode === 'ai' && gameState.currentTurn === 'ai') || gameState.loading}
                   placeholder={getPlaceholder()}
+                  aria-label={getPlaceholder()}
                   className="w-full h-12 px-4 border-2 border-black dark:border-white bg-white dark:bg-neutral-800 dark:text-white focus:outline-none focus:bg-yellow-50 dark:focus:bg-neutral-700 font-bold uppercase placeholder:normal-case placeholder:font-normal placeholder:text-gray-400 disabled:bg-gray-100 disabled:dark:bg-neutral-800 disabled:cursor-not-allowed transition-colors"
                   autoFocus
                 />

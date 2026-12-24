@@ -66,8 +66,21 @@ export const generateAiMove = async (history: WordData[], lastWord: string, diff
      return null; // Surrender
   }
 
-  // 3. Pick a random word from the available list
-  const randomIndex = Math.floor(Math.random() * availableWords.length);
+  // 3. Pick a deterministic/seeded random word from the available list
+  let seed = Date.now() >>> 0;
+  try {
+    if (typeof window !== 'undefined') {
+      const m = /(?:^|[#&])seed=(\d+)/.exec(window.location.hash);
+      const q = new URLSearchParams(window.location.search).get('seed');
+      const raw = m?.[1] ?? (q && /^\d+$/.test(q) ? q : null);
+      if (raw) seed = ((Number.parseInt(raw, 10) + history.length) >>> 0);
+    }
+  } catch { /* ignore */ }
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  const rand = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  const randomIndex = Math.floor(rand * availableWords.length);
   const selectedWord = availableWords[randomIndex];
 
   console.log(`AI selected: ${selectedWord}`);
